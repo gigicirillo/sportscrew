@@ -101,19 +101,18 @@ updateRail()
 const rideFilm = find('#metodo video')
 if (rideFilm) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const pause = find('#pause-ride')
+  const startButton = find('#start-ride')
   let visible = false
   let stopped = reduced.matches
   rideFilm.muted = true
   rideFilm.playsInline = true
-  pause.hidden = false
-
   function updateControl() {
-    pause.textContent = rideFilm.paused ? 'Avvia video' : 'Pausa video'
+    startButton.hidden = !visible || document.hidden || !rideFilm.paused
   }
   function syncRide() {
     if (!visible || document.hidden || stopped) {
       rideFilm.pause()
+      updateControl()
       return
     }
     if (!rideFilm.src) {
@@ -124,8 +123,8 @@ if (rideFilm) {
   }
   rideFilm.onplaying = updateControl
   rideFilm.onpause = updateControl
-  pause.onclick = () => {
-    stopped = !rideFilm.paused
+  startButton.onclick = () => {
+    stopped = false
     syncRide()
   }
   reduced.onchange = () => {
@@ -188,6 +187,6 @@ addEventListener('scroll', scheduleEntries, {passive:true})
 addEventListener('resize', measureEntries)
 motion.addEventListener('change', scheduleEntries)
 const layoutObserver = new ResizeObserver(measureEntries)
-document.querySelectorAll('main section, footer, #pause-ride').forEach(el => layoutObserver.observe(el))
+document.querySelectorAll('main section, footer, #start-ride').forEach(el => layoutObserver.observe(el))
 document.fonts.ready.then(measureEntries)
 measureEntries()
