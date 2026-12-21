@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 <header>
 <a class="logo" href="#home"><i></i>SPORTSCREW</a>
-<nav id="links"><a href="#metodo">Come funziona</a><a href="#lezioni">Allenamenti</a><a href="https://www.sportscrew.it/insegnanti/">Istruttori</a><a href="#piani">Abbonamenti</a></nav>
+<nav id="links"><a href="come-funziona/">Come funziona</a><a href="#allenamenti">Allenamenti</a><a href="https://www.sportscrew.it/insegnanti/">Istruttori</a><a href="#piani">Abbonamenti</a></nav>
 <a class="login" href="https://www.sportscrew.it/allenamenti/">Accedi <span>↗</span></a>
 <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button>
 </header>
@@ -25,12 +25,20 @@
 <div class="controls"><strong>01</strong><progress value="1" max="2" aria-label="Diapositiva"></progress>02 <button aria-label="Precedente">←</button><button aria-label="Successiva">→</button></div></div>
 </section>
 <section id="metodo">
-<small>Come funziona</small><h2>Da casa.<br>Con tutta la <em>crew.</em></h2>
+<small>Come funziona</small>
+<div class="intro"><h2>Da casa. Con la <em>crew.</em></h2>
+<a class="login" href="come-funziona/">Scopri di più <span>↗</span></a></div>
 <div class="steps">
-<article><small>01</small><h3>Prepara la bike</h3>Usa la tua spin bike o <a href="https://www.sportscrew.it/noleggio-bike/">noleggiane una</a>.</article>
-<article><small>02</small><h3>Scegli la lezione</h3>Collegati da smartphone, tablet o computer. Segui una diretta o scegli una sessione registrata in audio o video.</article>
-<article><small>03</small><h3>Trova il tuo ritmo</h3>Segui le indicazioni dell’istruttore e adatta la resistenza al tuo livello. <a href="https://www.sportscrew.it/prova-gratuita/">Prova un video gratuito</a>.</article>
-</div></section>
+<article><small>01 · Prepara la bike</small>Usa la tua spin bike o <a href="https://www.sportscrew.it/noleggio-bike/">noleggiane una</a>. Accedi dal browser, senza scaricare app.</article>
+<article><small>02 · Scegli la lezione</small>Pedala in diretta dal lunedì al sabato o scegli un video o un audio on demand.</article>
+<article><small>03 · Segui il ritmo</small>Regola la resistenza seguendo l’istruttore. <a href="https://www.sportscrew.it/prova-gratuita/">Prova una lezione gratuita</a>.</article>
+</div>
+<div class="workouts" id="allenamenti" role="region" aria-label="Tipologie di allenamento">
+<div class="railhead"><h3>Tipologie di allenamento</h3>
+<div class="controls"><button aria-controls="rail" aria-label="Allenamento precedente">←</button><button aria-controls="rail" aria-label="Allenamento successivo">→</button></div></div>
+<div id="rail" tabindex="0" aria-label="Allenamenti" role="list"></div>
+</div>
+</section>
 <div id="lezioni">
 <section class="scene"><img loading="lazy" src="live.webp" alt=""><div><small>Indoor cycling</small><h2>Entra in<br><em>diretta.</em></h2><p>Dal lunedì al sabato pedala insieme alla crew. Preferisci scegliere l’orario? Ogni settimana trovi tre nuove lezioni registrate.</p><a class="cta" href="https://www.sportscrew.it/insegnanti/">Scopri gli istruttori <span>↗</span></a></div></section>
 </div>

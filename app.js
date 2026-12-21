@@ -11,6 +11,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') toggleMenu(false)
 })
 
+if (find("#home")) {
 const copy = find('.copy')
 const slides = [
   [find('small').textContent, find('h1').innerHTML, find('p').innerHTML],
@@ -55,7 +56,17 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     reveal(".copy p", 370, "0 18px")
     reveal(".actions", 460, "0 18px")
   }
-  const articles = document.querySelectorAll('article, .scene>div, #piani h2')
+  const scrollHero = () => {
+    const fraction = Math.min(1, scrollY / innerHeight)
+    photos.style.transform = "translateY("+fraction*23+"%) scale("+(1+fraction*.14)+")"
+    copy.style.opacity = Math.max(0,1-fraction*1.6)
+  }
+  addEventListener("scroll", scrollHero, {passive:true})
+  scrollHero()
+}
+}
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const articles = document.querySelectorAll('article, .scene>div, #piani h2, .demo>div, figure, .workouts')
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) {
       entry.target.animate([{opacity:0,translate:'0 45px'}, {opacity:1,translate:'0 0'}], {duration:700,easing:'ease-out'})
@@ -63,11 +74,36 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     }
   })
   articles.forEach(el => observer.observe(el))
-  function update() {
-    const fraction = Math.min(1, scrollY / innerHeight)
-    photos.style.transform = 'translateY('+fraction*23+'%) scale('+(1+fraction*.14)+')'
-    copy.style.opacity = Math.max(0,1-fraction*1.6)
-  }
-  addEventListener('scroll', update, {passive:true})
-  update()
 }
+
+const workouts = [
+  ['Endurance','Intensità medio-bassa','Mantieni una cadenza costante in pianura e allena la resistenza sulle lunghe distanze.',[1,2,3,3,3,3,3,3,3,2,1]],
+  ['Aerobic Training','Intensità medio-bassa','Passa dalla pianura alla salita e impara a dosare lo sforzo in zona aerobica.',[1,2,3,4,3,2,2,3,4,3,1]],
+  ['Lezioni a tema','Alta intensità','Segui una playlist, perfeziona una tecnica o pedala lungo un percorso in video.',[1,3,5,2,3,4,5,3,5,4,1]],
+  ['Extra','Fuori dalla bike','Completa le pedalate con brevi sequenze di esercizi da eseguire a terra.',[1,2,3,2,1,2,3,2,1,2,3]],
+  ['Interval Training','Lavoro e recupero','Alterna sforzi e pause a intervalli programmati per recuperare meglio tra le ripetute.',[1,5,5,1,5,5,1,5,5,1,1]],
+  ['Power Strength','Intensità medio-alta','Aumenta la resistenza per simulare una salita e sviluppare forza a ogni pedalata.',[1,1,2,2,3,3,4,4,5,5,6]],
+  ['Fartlek','Intensità medio-alta','Cambia velocità, resistenza e tecnica senza intervalli fissi, come su strada.',[1,4,2,5,3,2,4,5,1,4,2]],
+  ['Giorno della gara','Intensità altissima','Affronta una gara simulata. Gestisci la fatica lungo il percorso e prepara la volata finale.',[2,3,5,4,3,4,3,4,5,6,6]],
+  ['High Performance Training','Alta intensità','Combina le tecniche del programma e mantieni il controllo della pedalata anche sotto sforzo.',[2,4,6,5,6,4,6,5,6,5,2]]
+]
+const rail = find('#rail')
+rail.innerHTML = workouts.map(([name,level,text,profile],i) =>
+  `<div class="glass" role="listitem">
+    <div class="metrics">0${i+1}<div aria-hidden="true">${profile.map(n=>`<div style="height:${n*5}px"></div>`).join('')}</div></div>
+    <h4>${name}</h4><small>${level}</small><p>${text}</p>
+  </div>`).join('')
+const [prev,next] = document.querySelectorAll('.railhead button')
+function updateRail(){
+  prev.disabled = rail.scrollLeft < 2
+  next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2
+}
+function moveRail(direction){
+  const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft
+  rail.scrollBy({left:step * direction})
+}
+prev.onclick = () => moveRail(-1)
+next.onclick = () => moveRail(1)
+rail.addEventListener('scroll', updateRail, {passive:true})
+new ResizeObserver(updateRail).observe(rail)
+updateRail()
