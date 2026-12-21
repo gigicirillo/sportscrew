@@ -65,16 +65,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   scrollHero()
 }
 }
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const articles = document.querySelectorAll('.scene>div, #piani h2, .demo>div, figure, .guide .workouts')
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) if (entry.isIntersecting) {
-      entry.target.animate([{opacity:0,translate:'0 45px'}, {opacity:1,translate:'0 0'}], {duration:700,easing:'ease-out'})
-      observer.unobserve(entry.target)
-    }
-  })
-  articles.forEach(el => observer.observe(el))
-}
 
 const workouts = [
   ['Endurance','Intensità medio-bassa','Mantieni una cadenza costante in pianura e allena la resistenza sulle lunghe distanze.',[1,2,3,3,3,3,3,3,3,2,1]],
@@ -108,17 +98,6 @@ rail.addEventListener('scroll', updateRail, {passive:true})
 new ResizeObserver(updateRail).observe(rail)
 updateRail()
 
-const method = find('#metodo')
-if (method && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const entrance = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) continue
-      target.classList.add('in-view')
-      entrance.unobserve(target)
-    }
-  }, {rootMargin:'0px 0px -24px 0px'})
-  method.querySelectorAll('.intro, article, .glass').forEach(el => entrance.observe(el))
-}
 const rideFilm = find('#metodo video')
 if (rideFilm) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -152,3 +131,55 @@ if (rideFilm) {
     syncRide()
   }).observe(rideFilm)
 }
+
+// Use layout positions so our own translations never change the scroll thresholds.
+const entries = [...document.querySelectorAll(`
+  #metodo > small, #pause-ride, .intro > *, .steps article,
+  .railhead > *, .glass, .scene:not(.cover) > div > *,
+  .demo > img, .demo > div > *, .team > :not(.portraits),
+  figure, #piani > *, .faq > *, footer > *
+`)].map(el => {
+  el.classList.add('scroll-entry')
+  return {el, footer:el.parentElement.matches('footer')}
+})
+
+const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+let frame = 0
+let endScroll = 0
+function measureEntries(){
+  endScroll = document.documentElement.scrollHeight - innerHeight
+  const distance = Math.min(innerHeight * .32, 310)
+  for (const item of entries) {
+    let top = 0
+    for (let node = item.el; node; node = node.offsetParent) top += node.offsetTop
+    const column = item.el.offsetLeft / innerWidth
+    const stagger = item.el.matches('article, figure, .glass') ? Math.min(column, .8) : 0
+    item.end = Math.min(endScroll, top - innerHeight + distance * (1 + stagger * .4))
+    item.start = Math.min(item.end - 90, top - innerHeight + distance * stagger * .4)
+    item.rise = item.footer ? 18 : Math.min(68, distance * .25)
+    item.last = null
+  }
+  scheduleEntries()
+}
+function drawEntries(){
+  frame = 0
+  const y = scrollY
+  for (const item of entries) {
+    const progress = motion.matches ? Math.max(0, Math.min(1, (y-item.start)/(item.end-item.start))) : 1
+    if (item.last === progress) continue
+    item.last = progress
+    const remaining = (1-progress) ** 2
+    item.el.style.setProperty('--entry-opacity', progress * (2-progress))
+    item.el.style.setProperty('--entry-rise', remaining * item.rise + 'px')
+  }
+}
+function scheduleEntries(){
+  if (!frame) frame = requestAnimationFrame(drawEntries)
+}
+addEventListener('scroll', scheduleEntries, {passive:true})
+addEventListener('resize', measureEntries)
+motion.addEventListener('change', scheduleEntries)
+const layoutObserver = new ResizeObserver(measureEntries)
+document.querySelectorAll('main section, footer, #pause-ride').forEach(el => layoutObserver.observe(el))
+document.fonts.ready.then(measureEntries)
+measureEntries()

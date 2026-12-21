@@ -129,7 +129,7 @@ h1 em{display:inline-block}
 .railhead button:disabled{opacity:.35;cursor:default}
 #rail{
  display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;
- overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+ overflow-x:auto;overflow-y:clip;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
  margin-top:16px;padding-bottom:15px;scrollbar-color:#bfff3299 #ffffff15;scrollbar-width:thin
 }
 .glass{
@@ -215,24 +215,10 @@ summary::marker,nav [aria-current]{color:var(--lime)}
 }
 @media(max-width:740px){#metodo .intro .login{margin-left:0}}
 
-@keyframes methodRise {
- from{opacity:0;translate:0 28px}
- to{opacity:1;translate:0 0}
+/* Keep hover transitions independent of scroll progress. */
+.scroll-entry{
+ transition-property:color,background-color,border-color,transform;
+ opacity:var(--entry-opacity,1);
+ translate:0 var(--entry-rise,0px)
 }
-@media(prefers-reduced-motion:no-preference){
- #metodo .intro.in-view h2, #metodo .intro.in-view em,
- #metodo article.in-view, #metodo .glass.in-view{
-  animation:methodRise .65s cubic-bezier(.2,.8,.2,1) var(--delay,0ms) backwards
- }
- #metodo .intro em{--delay:150ms}
- @media(min-width:851px){
-  #metodo article:first-child{--delay:120ms}
-  #metodo article:nth-child(2){--delay:220ms}
-  #metodo article:nth-child(3){--delay:320ms}
- }
- @media(min-width:741px){
-  #metodo .glass:nth-child(2){--delay:80ms}
-  #metodo .glass:nth-child(3){--delay:160ms}
-  #metodo .glass:nth-child(4){--delay:240ms}
- }
-}
+.scroll-entry:focus-within{opacity:1;translate:none}
