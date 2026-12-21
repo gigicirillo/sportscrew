@@ -46,9 +46,7 @@ h2{font-size:8vw;margin-bottom:45px}
 article{border-top:1px solid #444;padding-top:24px;color:#ccc;line-height:1.6}
 article a{text-decoration:underline}
 h3{font-size:26px;color:white;margin-bottom:10px}
-.scene{position:sticky;top:0;background:black}
-.scene:last-child{justify-content:flex-end}
-.scene:last-child:after{transform:scaleX(-1)}
+.scene{background:black}
 #piani{background:var(--lime);color:black}
 #piani small{color:black}
 #piani .cta{background:black;color:white}
@@ -68,7 +66,6 @@ h2{font-size:12vw}
 @media(max-aspect-ratio: 1/1){
 #home,.scene{align-items:flex-end;padding-block:32svh 105px}
 .photos img{object-position:70% top;height:78%}
-.photos img:last-child,.scene:last-child img{object-position:23% top}
 .scene img{height:74%;object-position:74% top}
 #home:after,.scene:after{background:linear-gradient(#0008,transparent 18%,#05060933 32%,#050609ee 69%,#050609 78%)}
 h1{font-size:min(19vw,11svh);margin-block:18px}
@@ -83,7 +80,6 @@ button,b{width:42px;height:42px}
 .base>a{font-size:0}
 .controls{gap:10px}
 small{font-size:10px}
-.scene:last-child{justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.scene{position:relative}}
 span,.video b,.base b,.controls button{font-size:0}
@@ -93,7 +89,7 @@ span:before,.base b:before,.controls button:before{
  clip-path:polygon(0 45%,82% 45%,50% 8%,57% 0,100% 50%,57% 100%,50% 92%,82% 55%,0 55%)
 }
 span{transform:rotate(-45deg)}
-.scene:last-child span,.base b{transform:rotate(90deg)}
+.base b{transform:rotate(90deg)}
 .controls button:first-of-type:before{transform:rotate(180deg)}
 .video b:before{content:"";border-left:11px solid white;border-top:7px solid transparent;border-bottom:7px solid transparent}
 @media(max-width:365px){

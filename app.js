@@ -15,7 +15,6 @@ const copy = find('.copy')
 const slides = [
   [find('small').textContent, find('h1').innerHTML, find('p').innerHTML],
   ['Lezioni live','Trova il<br><em>ritmo.</em>', 'Dal lunedì al sabato, sali in sella in diretta. <br>La crew pedala con te.'],
-  ['Pilates online','Respira.<br><em>Riparti.</em>', 'Due lezioni di Pilates ogni settimana. <br>Allena forza, postura e flessibilità.']
 ]
 let index = 0
 function change(direction) {
