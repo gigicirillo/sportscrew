@@ -230,3 +230,15 @@ summary::marker,nav [aria-current]{color:var(--lime)}
  header nav{gap:1.6vw;font-size:13px}
  header .login{padding:9px 14px;gap:8px}
 }
+
+@media(max-width:600px){
+ #metodo{padding-top:calc(125vw - 42px)}
+ #metodo .ride-film{
+  height:125vw;mask-image:none;z-index:0;pointer-events:none
+ }
+ #metodo .ride-film video{object-position:88% center}
+ #metodo .ride-film::after{background:linear-gradient(transparent 65%,#090c12 100%)}
+ #metodo > small,#metodo .intro{position:relative}
+ #metodo .intro{padding-bottom:0}
+ #pause-ride{top:14px;left:var(--pad);right:auto;height:44px}
+}

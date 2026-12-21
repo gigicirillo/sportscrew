@@ -103,28 +103,36 @@ if (rideFilm) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const pause = find('#pause-ride')
   let visible = false
-  let stopped = false
+  let stopped = reduced.matches
+  rideFilm.muted = true
+  rideFilm.playsInline = true
+  pause.hidden = false
+
+  function updateControl() {
+    pause.textContent = rideFilm.paused ? 'Avvia video' : 'Pausa video'
+  }
   function syncRide() {
-    if (!visible || document.hidden || stopped || reduced.matches) {
+    if (!visible || document.hidden || stopped) {
       rideFilm.pause()
       return
     }
-    if (!rideFilm.src) rideFilm.src = 'pedalata.mp4'
-    rideFilm.play().catch(() => {})
+    if (!rideFilm.src) {
+      rideFilm.src = matchMedia('(max-width: 600px)').matches
+        ? 'pedalata-mobile.mp4' : 'pedalata.mp4'
+    }
+    rideFilm.play().catch(updateControl)
   }
-  rideFilm.onplaying = () => {
-    pause.hidden = false
-    pause.textContent = 'Pausa video'
-  }
+  rideFilm.onplaying = updateControl
+  rideFilm.onpause = updateControl
   pause.onclick = () => {
-    stopped = !stopped
-    pause.textContent = stopped ? 'Riprendi video' : 'Pausa video'
+    stopped = !rideFilm.paused
     syncRide()
   }
   reduced.onchange = () => {
-    pause.hidden = reduced.matches
+    stopped = reduced.matches
     syncRide()
   }
+  window.addEventListener('pageshow', syncRide)
   document.addEventListener('visibilitychange', syncRide)
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
@@ -134,7 +142,7 @@ if (rideFilm) {
 
 // Use layout positions so our own translations never change the scroll thresholds.
 const entries = [...document.querySelectorAll(`
-  #metodo > small, #pause-ride, .intro > *, .steps article,
+  #metodo > small, .intro > *, .steps article,
   .railhead > *, .glass, .scene:not(.cover) > div > *,
   .demo > img, .demo > div > *, .team > :not(.portraits),
   figure, #piani > *, .faq > *, footer > *
