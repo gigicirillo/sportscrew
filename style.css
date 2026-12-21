@@ -1,6 +1,6 @@
 @font-face{font-family:Anton;src:url(anton.ttf);font-display:swap}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;--lime:#c0ff32;--pad:6vw;background:#08090b;color:white;font:16px Arial,sans-serif}
+html{scroll-behavior:smooth;--lime:#d3ff24;--pad:6vw;background:#08090b;color:white;font:16px Arial,sans-serif}
 body,h1,h2{margin:0}
 a,button{color:inherit;text-decoration:none;transition:.25s}
 button,b{display:inline-grid;place-items:center;border:1px solid #fff8;border-radius:50%;background:none;width:48px;height:48px;font:25px Arial;cursor:pointer}
@@ -51,7 +51,7 @@ h3{font-size:26px;color:white;margin-bottom:10px}
 .scene{background:black}
 #piani{background:var(--lime);color:black}
 #piani small{color:black}
-#piani .cta{background:black;color:white}
+#piani .cta{box-shadow:inset 0 0 0 3px #08090b}
 footer{padding:45px var(--pad);font-size:13px;gap:24px;flex-wrap:wrap}
 @media(max-width:850px){
 html{--bar:70px}
@@ -89,13 +89,16 @@ small{font-size:10px}
 span,.video b,.base b,.controls button{font-size:0}
 span,.base b{display:grid;place-items:center;width:22px;height:22px}
 span:before,.base b:before,.controls button:before{
- content:"";display:block;width:21px;height:18px;background:currentColor;
- clip-path:polygon(0 45%,82% 45%,50% 8%,57% 0,100% 50%,57% 100%,50% 92%,82% 55%,0 55%)
+ content:"";display:block;width:24px;height:24px;background:currentColor;
+ mask:url("arrow.svg") center/contain no-repeat
 }
 span{transform:rotate(-45deg)}
 .base b{transform:rotate(90deg)}
 .controls button:first-of-type:before{transform:rotate(180deg)}
-.video b:before{content:"";border-left:11px solid white;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.video b:before{
+ content:"";width:20px;height:20px;background:currentColor;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5Q4 1 8 3L21 10Q24 12 21 14L8 21Q4 23 4 19Z'/%3E%3C/svg%3E") center/contain no-repeat
+}
 @media(max-width:365px){
 .logo{font-size:16px}
 .login{padding:6px 9px}
@@ -202,10 +205,10 @@ summary::marker,nav [aria-current]{color:var(--lime)}
 }
 #pause-ride{
  position:absolute;top:15px;right:var(--pad);width:auto;height:38px;padding:0 16px;
- font:bold 13px Arial;background:#070911bd;border-radius:22px
+ font:bold 13px Arial;border-radius:22px
 }
 #pause-ride[hidden]{display:none}
-#metodo .intro .login{background:#060a12a8}
+
 #metodo .steps article{color:#fff;text-shadow:0 1px 5px #000}
 @media(max-width:850px){
  .ride-film{height:clamp(470px,90vw,720px)}
@@ -242,3 +245,20 @@ summary::marker,nav [aria-current]{color:var(--lime)}
  #metodo .intro{padding-bottom:0}
  #pause-ride{top:14px;left:var(--pad);right:auto;height:44px}
 }
+
+.login,.cta,.video b,.controls button,#pause-ride,#menu{
+ background:var(--lime);color:#08090b;border-color:transparent
+}
+.login,.cta,#pause-ride{font-weight:800}
+#menu{width:38px;height:38px;font-size:0;position:relative;flex-shrink:0}
+#menu:before,#menu:after{
+ content:"";position:absolute;left:9px;top:17px;width:20px;height:4px;
+ border-radius:4px;background:currentColor;transform:translateY(-4px)
+}
+#menu:after{transform:translateY(4px)}
+#menu[aria-expanded=true]:before{transform:rotate(45deg)}
+#menu[aria-expanded=true]:after{transform:rotate(-45deg)}
+@media(hover:hover){
+ .login:hover,.cta:hover,.video:hover b,.controls button:enabled:hover,#pause-ride:hover,#menu:hover{background:white}
+}
+@media(max-width:365px){header .logo img{width:42vw}}
