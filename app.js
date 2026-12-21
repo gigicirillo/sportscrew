@@ -117,6 +117,38 @@ if (method && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       entrance.unobserve(target)
     }
   }, {rootMargin:'0px 0px -24px 0px'})
-  entrance.observe(method)
   method.querySelectorAll('.intro, article, .glass').forEach(el => entrance.observe(el))
+}
+const rideFilm = find('#metodo video')
+if (rideFilm) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const pause = find('#pause-ride')
+  let visible = false
+  let stopped = false
+  function syncRide() {
+    if (!visible || document.hidden || stopped || reduced.matches) {
+      rideFilm.pause()
+      return
+    }
+    if (!rideFilm.src) rideFilm.src = 'pedalata.mp4'
+    rideFilm.play().catch(() => {})
+  }
+  rideFilm.onplaying = () => {
+    pause.hidden = false
+    pause.textContent = 'Pausa video'
+  }
+  pause.onclick = () => {
+    stopped = !stopped
+    pause.textContent = stopped ? 'Riprendi video' : 'Pausa video'
+    syncRide()
+  }
+  reduced.onchange = () => {
+    pause.hidden = reduced.matches
+    syncRide()
+  }
+  document.addEventListener('visibilitychange', syncRide)
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    syncRide()
+  }).observe(rideFilm)
 }
