@@ -111,6 +111,7 @@ h1 em{display:inline-block}
 }
 .intro,.railhead,.metrics{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .intro h2,.guide h2{font-size:clamp(38px,5.5vw,95px);margin:22px 0 30px .1em}
+.intro h2 em{display:inline-block}
 .intro .login,.team .login{width:fit-content;white-space:nowrap}
 .steps{gap:3vw;margin-top:12px}
 .steps article{padding-top:22px;line-height:1.55;font-size:clamp(16px,1vw,18px)}
