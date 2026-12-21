@@ -184,3 +184,24 @@ summary::marker,nav [aria-current]{color:var(--lime)}
  .guide h2{font-size:10vw}
  figcaption{font-size:14px}
 }
+
+#metodo{isolation:isolate}
+#metodo::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(180deg,#05081120,#05081133 22%,#050811bb 42%,#05081177 54%,transparent 75%),
+ linear-gradient(90deg,#050811bb,#05081180 62%,transparent 79%),
+ url("casa.webp") 78% top/cover no-repeat;
+ mask-image:linear-gradient(black 54%,transparent 96%)
+}
+#metodo .intro .login{background:#060a12a8}
+#metodo .steps article{color:#fff;text-shadow:0 1px 5px #000}
+@media(max-width:850px){
+ #metodo::before{
+  height:clamp(470px,90vw,720px);
+  background:linear-gradient(180deg,#05081199,transparent 42%,#050811cc 76%),
+  linear-gradient(90deg,#050811cc,transparent 90%),
+  url("casa.webp") 83% top/cover no-repeat
+ }
+ #metodo .intro{padding-bottom:90px}
+}
+@media(max-width:740px){#metodo .intro .login{margin-left:0}}
