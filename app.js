@@ -37,6 +37,24 @@ find('#home').addEventListener('touchend', e => {
 })
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const photos = find('.photos')
+  if (!location.hash || location.hash === "#home") {
+    const easing = "cubic-bezier(.2,.8,.2,1)"
+    photos.querySelector("img").animate(
+      [{transform:"scale(1.12)"}, {transform:"scale(1)"}],
+      {duration:1250, easing}
+    )
+    const reveal = (selector, delay, offset) => {
+      find(selector).animate(
+        [{opacity:0, translate:offset}, {opacity:1, translate:"0 0"}],
+        {duration:580, delay, easing, fill:"backwards"}
+      )
+    }
+    reveal(".copy small", 0, "-24px 0")
+    reveal("h1", 90, "-.45em 0")
+    reveal("h1 em", 240, "-.45em 0")
+    reveal(".copy p", 370, "0 18px")
+    reveal(".actions", 460, "0 18px")
+  }
   const articles = document.querySelectorAll('article, .scene>div, #piani h2')
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) {
