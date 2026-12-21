@@ -66,7 +66,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 }
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const articles = document.querySelectorAll('article, .scene>div, #piani h2, .demo>div, figure, .workouts')
+  const articles = document.querySelectorAll('.scene>div, #piani h2, .demo>div, figure, .guide .workouts')
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) {
       entry.target.animate([{opacity:0,translate:'0 45px'}, {opacity:1,translate:'0 0'}], {duration:700,easing:'ease-out'})
@@ -107,3 +107,16 @@ next.onclick = () => moveRail(1)
 rail.addEventListener('scroll', updateRail, {passive:true})
 new ResizeObserver(updateRail).observe(rail)
 updateRail()
+
+const method = find('#metodo')
+if (method && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const entrance = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue
+      target.classList.add('in-view')
+      entrance.unobserve(target)
+    }
+  }, {rootMargin:'0px 0px -24px 0px'})
+  entrance.observe(method)
+  method.querySelectorAll('.intro, article, .glass').forEach(el => entrance.observe(el))
+}
