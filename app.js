@@ -146,7 +146,7 @@ if (rideFilm) {
 const entries = [...document.querySelectorAll(`
   #metodo > small, .intro > *, .steps,
   .railhead > *, .glass, .scene:not(.cover) > div > *,
-  .demo > img, .demo > div > *, .team > :not(.portraits),
+  .journey img, .stage > *, .team > :not(.portraits),
   figure, #piani > *, .faq > *, footer > *
 `)].map(el => {
   el.classList.add('scroll-entry')
@@ -172,7 +172,24 @@ function measureEntries(){
   }
   scheduleEntries()
 }
+const stages = [...document.querySelectorAll('.journey li')]
+function updateJourney(){
+  const cursor = innerHeight * .56
+  const markers = stages.map(step => {
+    const rect = step.getBoundingClientRect()
+    return rect.top + parseFloat(getComputedStyle(step, '::before').width) / 2
+  })
+  stages.forEach((step, i) => {
+    const passed = !motion.matches || cursor >= markers[i]
+    step.classList.toggle('reached', passed)
+    if (i + 1 < stages.length) {
+      const fraction = (cursor - markers[i]) / (markers[i+1] - markers[i])
+      step.style.setProperty('--progress', motion.matches ? Math.min(1, Math.max(0, fraction)) : 1)
+    }
+  })
+}
 function drawEntries(){
+  if (stages.length) updateJourney()
   frame = 0
   const y = scrollY
   for (const item of entries) {
