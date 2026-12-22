@@ -1,7 +1,7 @@
 .pricing section{padding-block:clamp(54px,6vw,104px)}
 .pricing .offers{
  padding-top:calc(var(--bar) + clamp(42px,5vw,90px));
- background:linear-gradient(90deg,#050808f5,transparent 90%),linear-gradient(transparent,#080b0f 85%),url('../casa.webp') center top/cover
+ background:linear-gradient(90deg,#050808f5,transparent 90%),linear-gradient(transparent,#080b0f 85%),url('pedale.webp') center top/cover no-repeat
 }
 .pricing h1,.pricing h2{font-size:clamp(52px,7vw,118px);margin-block:24px}
 .pricing p{max-width:620px;margin-bottom:20px}
@@ -26,7 +26,7 @@
 @media(max-width:900px){
  .plans,#bike .plans{grid-template-columns:1fr}
  .plan .cta{max-width:340px}
- .pricing .offers{background:linear-gradient(#05080880,#080b0f 390px),url('../casa.webp') 80% top/auto 420px no-repeat}
+ .pricing .offers{background:linear-gradient(#05080850,#080b0f 390px),url('pedale.webp') 80% top/auto 420px no-repeat}
  .pricing h1,.pricing h2{font-size:clamp(42px,10vw,76px)}
  .pricing .scene{padding-top:32svh}
 }
