@@ -12,10 +12,10 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="../icons/favicon.svg">
 <link rel="manifest" href="../site.webmanifest">
 <title>Video gratuiti di indoor cycling | Sportscrew</title>
-<meta name="description" content="Pedala con Marco in due lezioni gratuite di indoor cycling. Prova Interval Training e Fartlek da casa.">
+<meta name="description" content="Scegli tra due lezioni gratuite di indoor cycling. Prova Interval Training e Fartlek da casa.">
 <link rel="preload" href="../anton.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="../style.css?v=videos">
-<link rel="stylesheet" href="video.css">
+<link rel="stylesheet" href="video.css?v=slider">
 <header>
 <a class="logo" href="../"><img src="../sportscrew.svg?v=ring" alt="Sportscrew" width="786" height="146"></a>
 <nav id="links"><a href="../come-funziona/">Come funziona</a><a href="../abbonamenti/">Abbonamenti</a><a href="../noleggio-bike/">Noleggio bike</a><a href="#video" aria-current="page">Video gratuiti</a><a href="../come-funziona/#faq">FAQ</a></nav>
@@ -26,15 +26,22 @@
 <section class="library">
 <small>Indoor cycling · Sportscrew</small>
 <h1>Video <em>gratuiti.</em></h1>
-<p>Scegli una lezione e pedala con Marco.</p>
-<div class="lessons">
+<div class="lesson-head">
+<p>Scegli una lezione.</p>
+<div class="lesson-nav">
+<output aria-live="polite">01 / 02</output>
+<button aria-label="Lezione precedente" aria-controls="lessons"></button>
+<button aria-label="Lezione successiva" aria-controls="lessons"></button>
+</div>
+</div>
+<div class="lessons" id="lessons" role="region" aria-label="Anteprime delle lezioni" aria-roledescription="carosello">
 <a href="https://www.youtube.com/watch?v=dYNgK0QeiEw">
 <img src="terra.webp" alt="" width="800" height="600">
-<div><small>01 · Interval training sportivo</small><h2>La nostra terra</h2></div>
+<div><small>01 · Interval training sportivo</small><h2>La nostra terra</h2><div class="video"><b aria-hidden="true"></b> Guarda la lezione</div></div>
 </a>
 <a href="https://www.youtube.com/watch?v=7AvKlNJy5Io">
 <img src="africa.webp" alt="" width="800" height="600">
-<div><small>02 · Fartlek</small><h2>Viaggio in Africa</h2></div>
+<div><small>02 · Fartlek</small><h2>Viaggio in Africa</h2><div class="video"><b aria-hidden="true"></b> Guarda la lezione</div></div>
 </a>
 </div>
 <div class="upcoming">
@@ -51,7 +58,7 @@
 <div id="player"></div>
 <a target="_blank" rel="noopener">Apri su YouTube ↗</a>
 </dialog>
-<script src="video.js"></script>
+<script src="video.js?v=slider"></script>
 <footer><a class="logo" href="#video"><img src="../sportscrew.svg?v=ring" alt="Sportscrew" width="190" height="35"></a><div>Exisconsult s.r.l.s. · IT03743920542 · Gubbio (PG)</div><a href="https://www.sportscrew.it/termini-e-condizioni/">Termini e condizioni</a><a href="https://www.instagram.com/sportscrew.it/">Instagram ↗</a></footer>
 <script src="../app.js?v=plans"></script>
 </html>

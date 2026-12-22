@@ -1,13 +1,26 @@
 .library{padding-block:calc(var(--bar) + 4vw) 5vw;background:radial-gradient(ellipse at 86% 30%,#293613,transparent 55%),#090c0f}
 .library h1{font-size:clamp(48px,6vw,96px);margin-block:20px}
 .library p{max-width:none;font-size:18px}
-.lessons,.upcoming{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.lesson-head,.lesson-nav{display:flex;align-items:center;gap:10px}
+.lesson-head{justify-content:space-between;margin-bottom:16px}
+.lesson-head p{margin:0}
+.lesson-nav output{font:bold 14px Arial;white-space:nowrap;margin-right:6px;color:var(--lime)}
+.lesson-nav button{background:var(--lime);border:none;width:44px;height:44px}
+.lesson-nav button:hover{background:white}
+.lesson-nav button:before{content:"";width:22px;height:22px;background:black;mask:url(../arrow.svg) center/contain no-repeat}
+.lesson-nav button:first-of-type:before{transform:rotate(180deg)}
+.lessons{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.lessons a{display:grid;grid-template-columns:48% 1fr;align-items:center;flex:0 0 100%;scroll-snap-align:start}
+.lessons a:focus-visible{outline:2px solid var(--lime);outline-offset:-3px}
+.lessons .video{margin-top:24px}
+.lessons a:hover .video b{background:white}
+@media(prefers-reduced-motion:no-preference){.lessons{scroll-behavior:smooth}}
 .lessons a,.upcoming div,dialog{border:1px solid #ffffff36;border-radius:20px;background:#ffffff09;overflow:hidden}
 .lessons a:hover,.lessons a:focus-visible{border-color:var(--lime);color:white}
-.lessons img{display:block;width:100%;height:auto;max-height:42svh;object-fit:contain;background:#090a0b}
+.lessons img{display:block;width:100%;height:auto;background:#090a0b}
 .lessons a>div{padding:22px}
 .lessons h2,dialog h2{font-size:clamp(25px,2.4vw,40px);margin:12px 0 0 .1em}
-.upcoming{grid-template-columns:repeat(4,1fr);margin:20px 0 32px}
+.upcoming{display:grid;gap:18px;grid-template-columns:repeat(4,1fr);margin:20px 0 32px}
 .upcoming div{padding:18px;font-weight:bold}
 .upcoming em{display:block;font-size:13px;margin-top:6px}
 body:has(dialog[open]){overflow:hidden}
@@ -20,7 +33,12 @@ iframe{display:block;border:0;width:100%;aspect-ratio:16/9;background:black}
 dialog a{display:inline-block;padding:16px;color:var(--lime)}
 @media(max-width:740px){
  .library{padding-block:calc(var(--bar) + 32px) 40px}
- .lessons{grid-template-columns:1fr}
+ .lessons a{grid-template-columns:1fr}
+ .lesson-head p{font-size:15px}
+ .lesson-nav{gap:6px}
+ .lesson-nav output{font-size:12px;margin:0}
+ .lessons .video{margin-top:14px}
+ .lessons small{letter-spacing:1px}
  .upcoming{grid-template-columns:1fr 1fr;gap:10px}
  .lessons a>div{padding:16px}
 }

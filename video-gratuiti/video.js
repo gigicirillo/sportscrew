@@ -25,3 +25,29 @@ if (modal.showModal) {
   }
   modal.onclose = () => player.replaceChildren()
 }
+
+const track = document.querySelector('.lessons')
+const slides = [...track.children]
+const counter = document.querySelector('.lesson-nav output')
+const slideNumber = n => String(n).padStart(2, '0')
+let current = 0
+
+function showPosition(index) {
+  current = index
+  counter.value = slideNumber(index + 1) + ' / ' + slideNumber(slides.length)
+}
+
+function moveSlide(step) {
+  const next = (current + step + slides.length) % slides.length
+  track.scrollTo({left: slides[next].offsetLeft - slides[0].offsetLeft})
+}
+
+document.querySelectorAll('.lesson-nav button').forEach((button, index) => {
+  button.onclick = () => moveSlide(index ? 1 : -1)
+})
+track.addEventListener('scroll', () => {
+  const stride = slides[1].offsetLeft - slides[0].offsetLeft
+  const index = Math.round(track.scrollLeft / stride)
+  if (slides[index] && index !== current) showPosition(index)
+})
+showPosition(0)
