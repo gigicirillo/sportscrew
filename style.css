@@ -284,9 +284,15 @@ summary::marker,nav [aria-current]{color:var(--lime)}
   background:linear-gradient(transparent calc(var(--bar) + min(54vw,34svh)),#030603 calc(var(--bar) + min(76vw,48svh) + 10px))
  }
 }
-@media(min-aspect-ratio: 9/5){
+@media(min-aspect-ratio: 3/2){
  #home .photos img:first-child{
-  object-fit:contain;object-position:right top;
-  mask-image:linear-gradient(to left,black 65%,transparent 100%)
+  width:104%;left:-4%;object-position:right top
  }
 }
+@media(min-aspect-ratio: 9/5){
+ #home .photos img:first-child{
+  width:min(102%,240svh);left:auto;right:0;height:auto
+ }
+}
+.actions .video{margin-left:clamp(4px,1.3vw,24px)}
+@media(max-width:365px){.actions .video{margin-left:2px}}
