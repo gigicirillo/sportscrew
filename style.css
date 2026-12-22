@@ -372,3 +372,23 @@ summary::marker,nav [aria-current]{color:var(--lime)}
 @media(prefers-reduced-motion:no-preference){
  .photos img.active + .light-show{opacity:1;pointer-events:none}
 }
+
+/* Luce di raccordo tra le sezioni, senza spazio aggiuntivo */
+.led{
+ position:relative;z-index:2;height:0;pointer-events:none;
+ overflow-x:clip;overflow-y:visible
+}
+.led::before,.led::after{
+ content:"";position:absolute;inset:-1px 0 auto;height:2px;
+ background:linear-gradient(90deg,#8eb911,var(--lime) 40%,#eeffaf 50%,var(--lime) 60%,#8eb911);
+ box-shadow:0 0 5px #caff27b0,0 0 18px 2px #adff005c
+}
+.led::after{
+ width:26%;left:37%;background:linear-gradient(90deg,transparent,#edff76 38%,white 50%,#edff76 62%,transparent);
+ box-shadow:none;filter:drop-shadow(0 0 4px var(--lime)) drop-shadow(0 0 9px #bdff00)
+}
+@keyframes ledSweep{from{transform:translateX(-250%)}to{transform:translateX(250%)}}
+@media(prefers-reduced-motion:no-preference){
+ .led::after{animation:ledSweep 4.8s ease-in-out infinite alternate}
+ .led:nth-of-type(even)::after{animation-delay:-2.4s}
+}
