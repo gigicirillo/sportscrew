@@ -15,6 +15,7 @@
 <meta name="description" content="Scopri come allenarti con Sportscrew, confronta nove tipologie di allenamento e prova una lezione gratuita.">
 <link rel="preload" href="../anton.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="../style.css?v=viewport">
+<link rel="stylesheet" href="anteprima.css">
 <header>
 <a class="logo" href="../"><img src="../sportscrew.svg?v=ring" alt="Sportscrew" width="786" height="146"></a>
 <nav id="links"><a aria-current="page" href="#guida">Come funziona</a><a href="../abbonamenti/">Abbonamenti</a><a href="../noleggio-bike/">Noleggio bike</a><a href="../video-gratuiti/">Video gratuiti</a><a href="#faq">FAQ</a></nav>
@@ -34,7 +35,7 @@
 <h2>Prepara la <em>bike.</em></h2>
 <p>Ti serve una bike da spinning. Se non ne hai una, puoi noleggiarla o acquistarla con Sportscrew.</p>
 <p>Collega a internet uno smartphone, un tablet, un notebook o una smart TV. Apri Sportscrew nel browser, senza scaricare app.</p>
-<a class="login" href="../noleggio-bike/">Noleggia o acquista la bike <span>↗</span></a>
+<a class="login" aria-haspopup="dialog" aria-controls="bike-preview" href="../noleggio-bike/">Noleggia o acquista la bike <span>↗</span></a>
 </div>
 <img src="../casa.webp" alt="Una postazione per pedalare a casa con il tablet sul manubrio" loading="lazy">
 </li>
@@ -86,6 +87,34 @@
 <div class="led" aria-hidden="true"></div>
 <section class="scene"><img loading="lazy" src="../ride.webp" alt=""><div><small>Community</small><h2>Entra nella<br><em>crew.</em></h2><p>Dopo l’iscrizione riceverai l’invito al gruppo Telegram. Entra anche nel gruppo Facebook riservato per condividere i tuoi progressi e ricevere gli aggiornamenti sulle lezioni.</p><a class="cta" href="../abbonamenti/">Inizia ora <span>↗</span></a></div></section>
 </main>
+<dialog id="bike-preview" aria-labelledby="bike-title">
+<form method="dialog"><button autofocus aria-label="Chiudi anteprima">×</button></form>
+<div class="preview-content">
+<div>
+<small>Noleggio bike · O’Cycle</small>
+<h2 id="bike-title">La tua bike<br><em>a casa tua.</em></h2>
+<p>Con 50,90 € al mese e una cauzione di 150 € ricevi la O’Cycle e accedi a tutte le lezioni Sportscrew. Dopo 18 mesi consecutivi la bike è tua.</p>
+</div>
+<div class="preview-photo"><img loading="lazy" src="../noleggio-bike/ocycle.webp" width="900" height="675" alt="Bike O’Cycle"></div>
+<div class="preview-actions">
+<a class="cta" href="../noleggio-bike/#specifiche">Specifiche tecniche <span aria-hidden="true">↗</span></a>
+<a class="cta" href="../noleggio-bike/#bike">Confronta i piani <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</dialog>
+<script>
+const preview = document.getElementById('bike-preview')
+if (preview.showModal) {
+  document.querySelector('[aria-controls="bike-preview"]').addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    preview.showModal()
+  })
+  preview.addEventListener('click', event => {
+    if (event.target === preview) preview.close()
+  })
+}
+</script>
 <footer><a class="logo" href="#guida"><img src="../sportscrew.svg?v=ring" alt="Sportscrew" width="190" height="35"></a><div>Exisconsult s.r.l.s. · IT03743920542 · Gubbio (PG)</div><a href="https://www.sportscrew.it/termini-e-condizioni/">Termini e condizioni</a><a href="https://www.instagram.com/sportscrew.it/">Instagram ↗</a></footer>
 <script src="../app.js?v=journey"></script>
 </html>
