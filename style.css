@@ -464,3 +464,8 @@ footer{scroll-snap-align:end}
 .cover #start-ride{top:calc(var(--bar) + 12px)}
 @media(min-width:851px){.cover video{object-position:78% top}}
 .cover video{top:var(--bar);max-height:calc(100% - var(--bar))}
+
+/* Evita salti tra le sezioni quando cambia la barra del browser mobile. */
+@media (pointer:coarse), (max-width:850px){
+ html{scroll-snap-type:none;scroll-behavior:auto}
+}

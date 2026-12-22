@@ -219,6 +219,7 @@ measureEntries()
 // Some browsers settle on a neighbouring snap point during fragment navigation.
 const lessonLink = find('.scroll-cue[href="#lezioni"]')
 lessonLink?.addEventListener('click', event => {
+  if (matchMedia("(pointer:coarse), (max-width:850px)").matches) return
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const destination = find('section#lezioni')
   const controller = new AbortController()

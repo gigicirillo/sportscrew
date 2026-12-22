@@ -1,5 +1,5 @@
-.library{padding-block:calc(var(--bar) + 4vw) 5vw;background:radial-gradient(ellipse at 86% 30%,#293613,transparent 55%),#090c0f}
-.library h1{font-size:clamp(48px,6vw,96px);margin-block:20px}
+.library{padding-block:calc(var(--bar) + 3svh) 3svh;background:radial-gradient(ellipse at 86% 30%,#293613,transparent 55%),#090c0f}
+.library h1{font-size:clamp(48px,min(6vw,10svh),96px);margin-block:1.6svh}
 .library p{max-width:none;font-size:18px}
 .lesson-head,.lesson-nav{display:flex;align-items:center;gap:10px}
 .lesson-head{justify-content:space-between;margin-bottom:16px}
@@ -18,14 +18,13 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(8px)}
 iframe{display:block;border:0;width:100%;aspect-ratio:16/9;background:black}
 dialog a{display:inline-block;padding:16px;color:var(--lime)}
 @media(max-width:740px){
- .library{padding-block:calc(var(--bar) + 32px) 40px}
  .lesson-head p{font-size:15px}
  .lesson-nav{gap:6px}
  .lesson-nav output{font-size:12px;margin:0}
 }
 .lesson-nav button:disabled{opacity:.4;cursor:default}
 .lessons{
- --count:4;--gap:16px;display:flex;gap:var(--gap);margin-bottom:32px;
+ --count:4;--gap:16px;display:flex;gap:var(--gap);margin-bottom:2.4svh;
  overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain
 }
 .lessons>*{
@@ -51,3 +50,12 @@ dialog a{display:inline-block;padding:16px;color:var(--lime)}
 }
 @media(max-width:980px){.lessons{--count:2}}
 @media(max-width:580px){.lessons{--count:1}}
+@media(min-width:981px){
+ .library{padding-inline:max(var(--pad),calc(50% - max(420px,92svh)))}
+}
+@media(max-height:700px){
+ .library{padding-block:calc(var(--bar) + 12px) 12px}
+ .library h1{font-size:clamp(34px,7svh,48px);margin-block:8px}
+ .lesson-head{margin-bottom:10px}
+ .library>.cta{padding-block:12px}
+}
