@@ -296,3 +296,7 @@ summary::marker,nav [aria-current]{color:var(--lime)}
 }
 .actions .video{margin-left:clamp(4px,1.3vw,24px)}
 @media(max-width:365px){.actions .video{margin-left:2px}}
+.metrics{justify-content:flex-start;gap:12px}
+.workout-icon{width:42px;height:42px;padding:4px;color:var(--lime);flex:none}
+.metrics>div{margin-left:auto;margin-right:4px}
+@media(max-width:1150px){.metrics{gap:8px}.metrics>div{gap:2px}.metrics>div>div{width:4px}}

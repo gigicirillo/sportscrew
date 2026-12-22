@@ -67,20 +67,22 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 const workouts = [
-  ['Endurance','Intensità medio-bassa','Mantieni una cadenza costante in pianura e allena la resistenza sulle lunghe distanze.',[1,2,3,3,3,3,3,3,3,2,1]],
-  ['Aerobic Training','Intensità medio-bassa','Passa dalla pianura alla salita e impara a dosare lo sforzo in zona aerobica.',[1,2,3,4,3,2,2,3,4,3,1]],
-  ['Lezioni a tema','Alta intensità','Segui una playlist, perfeziona una tecnica o pedala lungo un percorso in video.',[1,3,5,2,3,4,5,3,5,4,1]],
-  ['Extra','Fuori dalla bike','Completa le pedalate con brevi sequenze di esercizi da eseguire a terra.',[1,2,3,2,1,2,3,2,1,2,3]],
-  ['Interval Training','Lavoro e recupero','Alterna sforzi e pause a intervalli programmati per recuperare meglio tra le ripetute.',[1,5,5,1,5,5,1,5,5,1,1]],
-  ['Power Strength','Intensità medio-alta','Aumenta la resistenza per simulare una salita e sviluppare forza a ogni pedalata.',[1,1,2,2,3,3,4,4,5,5,6]],
-  ['Fartlek','Intensità medio-alta','Cambia velocità, resistenza e tecnica senza intervalli fissi, come su strada.',[1,4,2,5,3,2,4,5,1,4,2]],
-  ['Giorno della gara','Intensità altissima','Affronta una gara simulata. Gestisci la fatica lungo il percorso e prepara la volata finale.',[2,3,5,4,3,4,3,4,5,6,6]],
-  ['High Performance Training','Alta intensità','Combina le tecniche del programma e mantieni il controllo della pedalata anche sotto sforzo.',[2,4,6,5,6,4,6,5,6,5,2]]
+  ['Endurance','Intensità medio-bassa','Mantieni una cadenza costante in pianura e allena la resistenza sulle lunghe distanze.','M12 12C9 8 8 7 6 7a5 5 0 0 0 0 10c4 0 8-10 12-10a5 5 0 0 1 0 10c-2 0-3-1-6-5',[1,2,3,3,3,3,3,3,3,2,1]],
+  ['Aerobic Training','Intensità medio-bassa','Passa dalla pianura alla salita e impara a dosare lo sforzo in zona aerobica.','M3 10C1 4 8 1 12 6c4-5 11-2 9 4M2 13h5l2-4 4 8 2-4h7M6 17l6 5 6-5',[1,2,3,4,3,2,2,3,4,3,1]],
+  ['Lezioni a tema','Alta intensità','Segui una playlist, perfeziona una tecnica o pedala lungo un percorso in video.','M9 17V6l12-3v12M9 10l12-3M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0',[1,3,5,2,3,4,5,3,5,4,1]],
+  ['Extra','Fuori dalla bike','Completa le pedalate con brevi sequenze di esercizi da eseguire a terra.','M2 10v4m3-7v10M8 5v14m0-7h8m0-7v14m3-12v10m3-7v4',[1,2,3,2,1,2,3,2,1,2,3]],
+  ['Interval Training','Lavoro e recupero','Alterna sforzi e pause a intervalli programmati per recuperare meglio tra le ripetute.','M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0M10 2h4m-2 0v4m6 2 2-2m-8 8 3-4',[1,5,5,1,5,5,1,5,5,1,1]],
+  ['Power Strength','Intensità medio-alta','Aumenta la resistenza per simulare una salita e sviluppare forza a ogni pedalata.','M2 20 9 4l4 7 2-3 5 12ZM8 10l3 2 2-3',[1,1,2,2,3,3,4,4,5,5,6]],
+  ['Fartlek','Intensità medio-alta','Cambia velocità, resistenza e tecnica senza intervalli fissi, come su strada.','M2 6h3c6 0 8 12 14 12h3m-3-3 3 3-3 3M2 18h3q2 0 4-3m6-6q2-3 4-3h3m-3-3 3 3-3 3',[1,4,2,5,3,2,4,5,1,4,2]],
+  ['Giorno della gara','Intensità altissima','Affronta una gara simulata. Gestisci la fatica lungo il percorso e prepara la volata finale.','M5 22V4c6-5 9 4 16 0v11c-7 4-10-5-16 0M13 5v10M5 9c6-5 9 4 16 0',[2,3,5,4,3,4,3,4,5,6,6]],
+  ['High Performance Training','Alta intensità','Combina le tecniche del programma e mantieni il controllo della pedalata anche sotto sforzo.','M14 2 4 14h7l-1 8 10-13h-7Z',[2,4,6,5,6,4,6,5,6,5,2]]
 ]
 const rail = find('#rail')
-rail.innerHTML = workouts.map(([name,level,text,profile],i) =>
+rail.innerHTML = workouts.map(([name,level,text,icon,profile],i) =>
   `<div class="glass" role="listitem">
-    <div class="metrics">0${i+1}<div aria-hidden="true">${profile.map(n=>`<div style="height:${n*5}px"></div>`).join('')}</div></div>
+    <div class="metrics">
+      <svg class="workout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icon}"/></svg>
+      0${i+1}<div aria-hidden="true">${profile.map(n=>`<div style="height:${n*5}px"></div>`).join('')}</div></div>
     <h4>${name}</h4><small>${level}</small><p>${text}</p>
   </div>`).join('')
 const [prev,next] = document.querySelectorAll('.railhead button')
