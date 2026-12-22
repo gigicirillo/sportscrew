@@ -259,7 +259,7 @@ summary::marker,nav [aria-current]{color:var(--lime)}
 #menu[aria-expanded=true]:before{transform:rotate(45deg)}
 #menu[aria-expanded=true]:after{transform:rotate(-45deg)}
 @media(hover:hover){
- .login:hover,.cta:hover,.video:hover b,.controls button:enabled:hover,#start-ride:hover,#menu:hover{background:white}
+ .login:hover,.cta:hover,.video:hover b,.controls button:enabled:hover,#start-ride:hover,#menu:hover{background:white;color:#000}
 }
 @media(max-width:365px){header .logo img{width:42vw}}
 
