@@ -361,3 +361,11 @@ summary::marker,nav [aria-current]{color:var(--lime)}
  #metodo .glass h4{font-size:17px}
  #metodo .steps article a{display:none}
 }
+
+@media (hover:hover) {
+ #metodo .steps h3{width:fit-content;transform-origin:left center;transition:color .2s ease,transform .2s ease}
+ #metodo .steps h3:hover{color:var(--lime)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ #metodo .steps h3:hover{transform:scale(1.06)}
+}
