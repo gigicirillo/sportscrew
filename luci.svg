@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
+ <defs>
+  <radialGradient id="halo">
+   <stop stop-color="#faffac" stop-opacity=".85"/>
+   <stop offset=".23" stop-color="#caff19" stop-opacity=".52"/>
+   <stop offset="1" stop-color="#93ff00" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="beam" x2="0" y2="1">
+   <stop stop-color="#9aff00" stop-opacity="0"/>
+   <stop offset="1" stop-color="#ccff23" stop-opacity=".68"/>
+  </linearGradient>
+  <filter id="soft" x="-80%" y="-30%" width="260%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+ </defs>
+ <style>
+  .beam{animation:sweep 5s ease-in-out infinite alternate}
+  .right{animation-delay:-3s;animation-duration:6s}
+  @keyframes sweep{from{transform:rotate(-12deg);opacity:.43}to{transform:rotate(11deg);opacity:1}}
+  .pulse{transform-origin:857px 60px;animation:beat .81s ease-out infinite}
+  @keyframes beat{0%,45%,100%{transform:scale(1);opacity:.52}12%,30%{transform:scale(1.33);opacity:1}22%{transform:scale(1.08)}}
+  .trace{stroke-dasharray:19 111;animation:travel 4s linear infinite}
+  .run{stroke-dasharray:14 126;animation:travel 3.2s ease-in-out infinite}
+  @keyframes travel{from{stroke-dashoffset:20}to{stroke-dashoffset:-120}}
+ </style>
+ <g fill="url(#beam)" filter="url(#soft)">
+  <g transform="translate(461 134)"><path class="beam" d="M0 0 -99 -181 -39 -181Z"/></g>
+  <g transform="translate(920 132)"><path class="beam right" d="M0 0 27 -180 95 -180Z"/></g>
+ </g>
+ <g fill="url(#halo)">
+  <circle cx="461" cy="134" r="13"/><circle cx="920" cy="132" r="13"/>
+ </g>
+ <g class="pulse">
+  <circle fill="url(#halo)" cx="857" cy="60" r="14"/>
+  <path fill="#edff75" d="M857 65Q848 58 853 55Q855 54 857 57Q859 54 861 55Q866 58 857 65"/>
+ </g>
+ <g fill="none" stroke="#faffb6" stroke-linecap="round" stroke-width="2.3">
+  <path class="trace" pathLength="110" d="M491 86Q494 77 503 77L514 73 516 65 511 60 497 55 498 52 512 45 515 35 524 31 539 29 550 23"/>
+  <path class="run" pathLength="100" d="M589 244 535 486"/>
+  <path class="run" pathLength="100" d="M768 244 816 486"/>
+  <path class="run" pathLength="100" d="M592 178H675M701 178H775"/>
+ </g>
+</svg>

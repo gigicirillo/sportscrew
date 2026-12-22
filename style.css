@@ -263,7 +263,7 @@ summary::marker,nav [aria-current]{color:var(--lime)}
 }
 @media(max-width:365px){header .logo img{width:42vw}}
 
-#home .photos img:first-child{
+#home .photos img:is(:first-child,.light-show){
  top:calc(var(--bar) + 10px);height:calc(100% - var(--bar) - 10px);
  object-position:54% top;transform-origin:68% top
 }
@@ -274,7 +274,7 @@ summary::marker,nav [aria-current]{color:var(--lime)}
  background:linear-gradient(90deg,#020502eb,#020502b0 28%,transparent 55%),linear-gradient(transparent 68%,#020502e6)
 }
 @media(max-aspect-ratio: 6/5){
- #home .photos img:first-child{
+ #home .photos img:is(:first-child,.light-show){
   height:min(76vw,48svh);object-position:100% top
  }
  #home:has(.photos img:first-child.active){
@@ -285,12 +285,12 @@ summary::marker,nav [aria-current]{color:var(--lime)}
  }
 }
 @media(min-aspect-ratio: 3/2){
- #home .photos img:first-child{
+ #home .photos img:is(:first-child,.light-show){
   width:104%;left:-4%;object-position:right top
  }
 }
 @media(min-aspect-ratio: 9/5){
- #home .photos img:first-child{
+ #home .photos img:is(:first-child,.light-show){
   width:min(102%,240svh);left:auto;right:0;height:auto
  }
 }
@@ -368,4 +368,7 @@ summary::marker,nav [aria-current]{color:var(--lime)}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
  #metodo .steps h3:hover{transform:scale(1.06)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .photos img.active + .light-show{opacity:1;pointer-events:none}
 }

@@ -20,7 +20,7 @@ const slides = [
 let index = 0
 function change(direction) {
   index = (index + direction + slides.length) % slides.length
-  document.querySelectorAll('.photos img').forEach((img,i) => img.classList.toggle('active', i === index))
+  document.querySelectorAll('.photos img:not(.light-show)').forEach((img,i) => img.classList.toggle('active', i === index))
   const [label,title,description] = slides[index]
   find('small').textContent = label
   find('h1').innerHTML = title
@@ -40,10 +40,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const photos = find('.photos')
   if (!location.hash || location.hash === "#home") {
     const easing = "cubic-bezier(.2,.8,.2,1)"
-    photos.querySelector("img").animate(
+    photos.querySelectorAll('img:first-child, .light-show').forEach(layer => layer.animate(
       [{transform:"scale(1.12)"}, {transform:"scale(1)"}],
       {duration:1250, easing}
-    )
+    ))
     const reveal = (selector, delay, offset) => {
       find(selector).animate(
         [{opacity:0, translate:offset}, {opacity:1, translate:"0 0"}],
