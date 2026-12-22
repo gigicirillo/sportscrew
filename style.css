@@ -24,7 +24,7 @@ section{position:relative;overflow:hidden;padding:9vw var(--pad)}
 .photos img{opacity:0;transition:opacity .65s;object-position:60% center}
 .photos img.active{opacity:1}
 #home:after,.scene:after{content:"";z-index:-1;background:linear-gradient(90deg,#03060cb3,transparent 70%),linear-gradient(#0007,transparent 21%,transparent 67%,#000c)}
-small,.base>a{font:bold 12px Arial;letter-spacing:2px;text-transform:uppercase;gap:13px;color:var(--lime)}
+small,.scroll-cue{font:bold 12px Arial;letter-spacing:2px;text-transform:uppercase;gap:13px;color:var(--lime)}
 small:before{content:"";width:34px;height:2px;background:currentColor}
 h1,h2{font:400 min(10.6vw,16svh)/1.01 Anton;text-transform:uppercase;transform:skew(-9deg);letter-spacing:-.025em;margin:28px 0 26px .12em;width:fit-content}
 em{color:var(--lime);font-style:normal}
@@ -35,8 +35,8 @@ p{font-size:clamp(16px,1.3vw,21px);line-height:1.55;margin:0 0 32px;max-width:46
 .video{gap:12px;font-weight:bold;font-size:15px}
 .video b,.controls button{display:inline-flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
 .base{bottom:4.5svh}
-.base>a{display:flex;align-items:center;color:white;font-size:10px}
-.base b{border:0;width:auto;color:var(--lime)}
+.scroll-cue{display:flex;align-items:center;color:white;font-size:10px}
+.scroll-cue b{border:0;width:auto;color:var(--lime)}
 .controls{gap:14px;font:bold 13px Arial;color:#bbb}
 .controls button,strong{color:white}
 .controls button:first-of-type{margin-left:15px}
@@ -86,14 +86,14 @@ button,b{width:42px;height:42px}
 small{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.scene{position:relative}}
-span,.video b,.base b,.controls button{font-size:0}
-span,.base b{display:grid;place-items:center;width:22px;height:22px}
-span:before,.base b:before,.controls button:before{
+span,.video b,.scroll-cue b,.controls button{font-size:0}
+span,.scroll-cue b{display:grid;place-items:center;width:22px;height:22px}
+span:before,.scroll-cue b:before,.controls button:before{
  content:"";display:block;width:24px;height:24px;background:currentColor;
  mask:url("arrow.svg") center/contain no-repeat
 }
 span{transform:rotate(-45deg)}
-.base b{transform:rotate(90deg)}
+.scroll-cue b{transform:rotate(90deg)}
 .controls button:first-of-type:before{transform:rotate(180deg)}
 .video b:before{
  content:"";width:20px;height:20px;background:currentColor;
@@ -314,7 +314,9 @@ summary::marker,nav [aria-current]{color:var(--lime)}
 #metodo .glass{padding:clamp(14px,2svh,24px)}
 #metodo .glass h4{font-size:clamp(21px,1.7vw,34px);margin:8px 0}
 #metodo .glass p{font-size:clamp(14px,.9vw,16px);line-height:1.35;margin-top:8px}
-#metodo>.login{align-self:flex-start;margin:1.5svh 0 0}
+.method-actions{display:flex;align-items:center;gap:clamp(22px,3vw,54px);margin-top:1.5svh}
+.method-actions .scroll-cue{min-height:44px}
+.method-actions .scroll-cue b{flex-shrink:0}
 @media(max-width:850px){
  #metodo{padding-block:12px;--gap:10px}
  #metodo .ride-film{height:clamp(150px,23svh,245px);width:48%;left:auto;right:0;mask-image:linear-gradient(to right,transparent,#000 26%)}
@@ -333,7 +335,9 @@ summary::marker,nav [aria-current]{color:var(--lime)}
  #metodo .glass h4{margin:4px 0;font-size:20px}
  #metodo .workout-icon{width:32px;height:32px;padding:1px}
  #metodo .glass p{margin-top:5px}
- #metodo>.login{padding:9px 18px;margin-top:10px}
+ .method-actions{margin-top:10px;gap:12px}
+ .method-actions .login{padding:9px 14px;gap:8px;flex-shrink:0}
+ .method-actions .scroll-cue{gap:6px;letter-spacing:1px;line-height:1.45}
  #metodo #start-ride{top:6px;left:auto;right:8px;height:32px;font-size:12px}
 }
 @media(max-width:850px) and (max-height:740px){
@@ -423,4 +427,8 @@ summary::marker,nav [aria-current]{color:var(--lime)}
  .stage p{font-size:16px}
  .stage .login{font-size:13px;margin-top:18px}
  .journey img{aspect-ratio:1.55;border-radius:14px}
+}
+@media(max-width:500px){
+ .method-actions .login{font-size:13px;padding-inline:10px;max-width:51%;line-height:1.2;white-space:normal}
+ .method-actions .login span{flex-shrink:0}
 }
