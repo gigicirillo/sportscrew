@@ -30,24 +30,25 @@ const track = document.querySelector('.lessons')
 const slides = [...track.children]
 const counter = document.querySelector('.lesson-nav output')
 const slideNumber = n => String(n).padStart(2, '0')
-let current = 0
+const [previous, next] = document.querySelectorAll('.lesson-nav button')
+const stride = () => slides[1].offsetLeft - slides[0].offsetLeft
 
-function showPosition(index) {
-  current = index
-  counter.value = slideNumber(index + 1) + ' / ' + slideNumber(slides.length)
+function updateSlider() {
+  const count = Number(getComputedStyle(track).getPropertyValue('--count'))
+  const last = slides.length - count
+  const index = Math.max(0, Math.min(last, Math.round(track.scrollLeft / stride())))
+  const range = count > 1 ? '–' + slideNumber(index + count) : ''
+  counter.value = slideNumber(index + 1) + range + ' / ' + slideNumber(slides.length)
+  previous.disabled = index === 0
+  next.disabled = index === last
 }
 
-function moveSlide(step) {
-  const next = (current + step + slides.length) % slides.length
-  track.scrollTo({left: slides[next].offsetLeft - slides[0].offsetLeft})
+function moveLesson(step) {
+  const index = Math.round(track.scrollLeft / stride()) + step
+  track.scrollTo({left: slides[index].offsetLeft - slides[0].offsetLeft})
 }
-
-document.querySelectorAll('.lesson-nav button').forEach((button, index) => {
-  button.onclick = () => moveSlide(index ? 1 : -1)
-})
-track.addEventListener('scroll', () => {
-  const stride = slides[1].offsetLeft - slides[0].offsetLeft
-  const index = Math.round(track.scrollLeft / stride)
-  if (slides[index] && index !== current) showPosition(index)
-})
-showPosition(0)
+previous.onclick = () => moveLesson(-1)
+next.onclick = () => moveLesson(1)
+track.addEventListener('scroll', updateSlider, {passive:true})
+new ResizeObserver(updateSlider).observe(track)
+updateSlider()

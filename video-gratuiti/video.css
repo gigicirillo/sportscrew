@@ -9,20 +9,6 @@
 .lesson-nav button:hover{background:white}
 .lesson-nav button:before{content:"";width:22px;height:22px;background:black;mask:url(../arrow.svg) center/contain no-repeat}
 .lesson-nav button:first-of-type:before{transform:rotate(180deg)}
-.lessons{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.lessons a{display:grid;grid-template-columns:48% 1fr;align-items:center;flex:0 0 100%;scroll-snap-align:start}
-.lessons a:focus-visible{outline:2px solid var(--lime);outline-offset:-3px}
-.lessons .video{margin-top:24px}
-.lessons a:hover .video b{background:white}
-@media(prefers-reduced-motion:no-preference){.lessons{scroll-behavior:smooth}}
-.lessons a,.upcoming div,dialog{border:1px solid #ffffff36;border-radius:20px;background:#ffffff09;overflow:hidden}
-.lessons a:hover,.lessons a:focus-visible{border-color:var(--lime);color:white}
-.lessons img{display:block;width:100%;height:auto;background:#090a0b}
-.lessons a>div{padding:22px}
-.lessons h2,dialog h2{font-size:clamp(25px,2.4vw,40px);margin:12px 0 0 .1em}
-.upcoming{display:grid;gap:18px;grid-template-columns:repeat(4,1fr);margin:20px 0 32px}
-.upcoming div{padding:18px;font-weight:bold}
-.upcoming em{display:block;font-size:13px;margin-top:6px}
 body:has(dialog[open]){overflow:hidden}
 dialog{background:#101316;color:white;width:min(94vw,125svh,1100px);padding:0;max-height:96dvh;overflow:auto}
 dialog::backdrop{background:#000d;backdrop-filter:blur(8px)}
@@ -33,12 +19,35 @@ iframe{display:block;border:0;width:100%;aspect-ratio:16/9;background:black}
 dialog a{display:inline-block;padding:16px;color:var(--lime)}
 @media(max-width:740px){
  .library{padding-block:calc(var(--bar) + 32px) 40px}
- .lessons a{grid-template-columns:1fr}
  .lesson-head p{font-size:15px}
  .lesson-nav{gap:6px}
  .lesson-nav output{font-size:12px;margin:0}
- .lessons .video{margin-top:14px}
- .lessons small{letter-spacing:1px}
- .upcoming{grid-template-columns:1fr 1fr;gap:10px}
- .lessons a>div{padding:16px}
 }
+.lesson-nav button:disabled{opacity:.4;cursor:default}
+.lessons{
+ --count:4;--gap:16px;display:flex;gap:var(--gap);margin-bottom:32px;
+ overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain
+}
+.lessons>*{
+ flex:0 0 calc((100% + var(--gap))/var(--count) - var(--gap));
+ min-width:0;aspect-ratio:1;position:relative;isolation:isolate;overflow:hidden;
+ scroll-snap-align:start;scroll-snap-stop:always;border-radius:20px;
+ display:flex;align-items:end;padding:clamp(14px,1.3vw,26px);
+ border:1px solid #ffffff40;background:#121719
+}
+.lessons img,.lessons>*:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.lessons>*:after{content:"";background:linear-gradient(transparent 20%,#040807bb 60%,#040807fa)}
+.lessons small{font-size:clamp(10px,.72vw,12px);letter-spacing:1px;line-height:1.3}
+.lessons small:before{display:none}
+.lessons h2{font-size:clamp(22px,1.9vw,38px);margin:8px 0 16px .1em}
+.lessons .video{font-size:14px;gap:10px}
+.lessons .video b{width:38px;height:38px}
+.lessons a:is(:hover,:focus-visible){color:white;border-color:var(--lime);outline-offset:-3px}
+.lessons a:hover .video b{background:white}
+@media(prefers-reduced-motion:no-preference){
+ .lessons{scroll-behavior:smooth}
+ .lessons img{transition:transform .45s}
+ .lessons a:hover img{transform:scale(1.05)}
+}
+@media(max-width:980px){.lessons{--count:2}}
+@media(max-width:580px){.lessons{--count:1}}
