@@ -214,3 +214,24 @@ const layoutObserver = new ResizeObserver(measureEntries)
 document.querySelectorAll('main section, footer, #start-ride').forEach(el => layoutObserver.observe(el))
 document.fonts.ready.then(measureEntries)
 measureEntries()
+
+// Some browsers settle on a neighbouring snap point during fragment navigation.
+const lessonLink = find('.scroll-cue[href="#lezioni"]')
+lessonLink?.addEventListener('click', event => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  const destination = find('section#lezioni')
+  const controller = new AbortController()
+  const check = setTimeout(() => {
+    controller.abort()
+    if (location.hash !== lessonLink.hash) return
+    const offset = destination.getBoundingClientRect().top - find('header').getBoundingClientRect().bottom
+    if (Math.abs(offset) > 2) destination.scrollIntoView({block: 'start', behavior: 'instant'})
+  }, 1000)
+  function cancel() {
+    clearTimeout(check)
+    controller.abort()
+  }
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+    window.addEventListener(type, cancel, {signal: controller.signal, passive: true})
+  }
+})
