@@ -262,3 +262,31 @@ summary::marker,nav [aria-current]{color:var(--lime)}
  .login:hover,.cta:hover,.video:hover b,.controls button:enabled:hover,#start-ride:hover,#menu:hover{background:white}
 }
 @media(max-width:365px){header .logo img{width:42vw}}
+
+#home .photos img:first-child{
+ top:calc(var(--bar) + 10px);height:calc(100% - var(--bar) - 10px);
+ object-position:54% top;transform-origin:68% top
+}
+#home:has(.photos img:first-child.active){
+ background-color:#030603
+}
+#home:has(.photos img:first-child.active)::after{
+ background:linear-gradient(90deg,#020502eb,#020502b0 28%,transparent 55%),linear-gradient(transparent 68%,#020502e6)
+}
+@media(max-aspect-ratio: 6/5){
+ #home .photos img:first-child{
+  height:min(76vw,48svh);object-position:100% top
+ }
+ #home:has(.photos img:first-child.active){
+  align-items:flex-end;padding-top:calc(var(--bar) + min(70vw,43svh));padding-bottom:100px
+ }
+ #home:has(.photos img:first-child.active)::after{
+  background:linear-gradient(transparent calc(var(--bar) + min(54vw,34svh)),#030603 calc(var(--bar) + min(76vw,48svh) + 10px))
+ }
+}
+@media(min-aspect-ratio: 9/5){
+ #home .photos img:first-child{
+  object-fit:contain;object-position:right top;
+  mask-image:linear-gradient(to left,black 65%,transparent 100%)
+ }
+}
