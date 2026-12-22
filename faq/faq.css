@@ -1,0 +1,17 @@
+.answers{
+ padding-block:calc(var(--bar) + clamp(32px,4vw,70px)) 48px;
+ background:radial-gradient(ellipse at top right,#293711,transparent 58%),#080b0c
+}
+.answers h1{font-size:clamp(38px,7vw,100px);margin-block:20px 36px}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 5vw;margin-bottom:36px}
+.topics h2{color:var(--lime);font-size:clamp(24px,2.2vw,34px);margin:0 0 16px .1em}
+.topics summary{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:clamp(16px,1.3vw,20px);padding:15px 0;line-height:1.35}
+.topics summary::-webkit-details-marker{display:none}
+.topics summary::after{content:"+";color:var(--lime);font-size:24px;line-height:1}
+.topics details[open] summary::after{content:"−"}
+.topics summary:hover,.topics details[open] summary{color:var(--lime)}
+.topics details a{text-decoration:underline}
+@media(max-width:850px){
+ .topics{grid-template-columns:1fr;gap:26px}
+ .answers h1{font-size:9.6vw}
+}
