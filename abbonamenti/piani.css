@@ -22,7 +22,6 @@
 .pricing .note{font-size:14px;max-width:100%;margin:22px 0 0;color:#d4d7da}
 #bike{background:radial-gradient(ellipse at bottom right,#283314,transparent 65%),#0a0c0f}
 #bike .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pricing .scene{min-height:65svh}
 @media(max-width:900px){
  .plans,#bike .plans{grid-template-columns:1fr}
  .plan .cta{max-width:340px}

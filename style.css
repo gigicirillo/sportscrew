@@ -19,7 +19,7 @@ nav{gap:3vw;font:bold 14px Arial}
 span{font:23px/1 Arial}
 #menu{display:none}
 section{position:relative;overflow:hidden;padding:9vw var(--pad)}
-#home,.scene{display:flex;align-items:center;min-height:100svh;isolation:isolate;padding-block:125px}
+#home,.scene{display:flex;align-items:center;isolation:isolate;padding-block:125px}
 .photos,.photos img,.scene img,#home:after,.scene:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .photos img{opacity:0;transition:opacity .65s;object-position:60% center}
 .photos img.active{opacity:1}
@@ -152,7 +152,7 @@ h1 em{display:inline-block}
 .glass h4{font:400 clamp(24px,2.1vw,38px)/1.16 Anton;text-transform:uppercase;margin:16px 0 10px}
 .glass small{letter-spacing:1px;font-size:11px}
 .glass p{font-size:15px;line-height:1.45;margin:14px 0 0;color:#e3e7ed}
-.guide .cover{min-height:84svh;padding-bottom:70px}
+.guide .cover{padding-bottom:70px}
 .cover h1{font-size:min(9vw,13svh)}
 .cover span{transform:rotate(90deg)}
 .team,.faq,.guide #piani{padding-block:6vw}
@@ -300,7 +300,7 @@ summary::marker,nav [aria-current]{color:var(--lime)}
 @media(max-width:1150px){.metrics{gap:8px}.metrics>div{gap:2px}.metrics>div>div{width:4px}}
 
 /* Percorso in tre tappe */
-#metodo{padding-block:clamp(16px,3svh,40px);min-height:calc(100svh - var(--bar));display:flex;flex-direction:column;justify-content:space-evenly}
+#metodo{padding-block:clamp(16px,3svh,40px);display:flex;flex-direction:column;justify-content:space-evenly}
 #metodo .intro{padding:0;margin:0}
 #metodo .intro h2{font-size:min(5vw,9svh);margin-block:1.6svh 3svh}
 #metodo .steps{--gap:3vw;gap:var(--gap);margin:0}
@@ -442,4 +442,22 @@ summary::marker,nav [aria-current]{color:var(--lime)}
  #lezioni .actions .video{margin:0}
  #lezioni{padding-bottom:40px}
 }
-#lezioni{min-height:calc(100svh - var(--bar))}
+
+/* La prima sezione comprende lo spazio occupato dalla barra fissa. */
+html{
+ --screen:100vh;
+ scroll-snap-type:y mandatory;
+}
+@supports (height:100dvh){
+ html{--screen:100dvh}
+}
+main>section{
+ min-height:calc(var(--screen) - var(--bar));
+ scroll-snap-align:start;
+ align-content:center;
+}
+main>section:first-of-type{
+ min-height:var(--screen);
+ scroll-margin-top:calc(-1 * var(--bar));
+}
+footer{scroll-snap-align:end}
