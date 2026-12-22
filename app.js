@@ -40,7 +40,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const photos = find('.photos')
   if (!location.hash || location.hash === "#home") {
     const easing = "cubic-bezier(.2,.8,.2,1)"
-    photos.querySelectorAll('img:first-child, .light-show').forEach(layer => layer.animate(
+    photos.querySelectorAll('img:first-child, .cycling, .light-show').forEach(layer => layer.animate(
       [{transform:"scale(1.12)"}, {transform:"scale(1)"}],
       {duration:1250, easing}
     ))
@@ -237,3 +237,28 @@ lessonLink?.addEventListener('click', event => {
     window.addEventListener(type, cancel, {signal: controller.signal, passive: true})
   }
 })
+
+for (const film of document.querySelectorAll('.cycling')) {
+  const slide = film.closest('.photos') && film.previousElementSibling
+  let visible = false
+  function syncFilm() {
+    if (!visible || !motion.matches || document.hidden || (slide && !slide.classList.contains('active'))) {
+      film.pause()
+      film.classList.remove('playing')
+      return
+    }
+    film.muted = true
+    if (!film.src) film.src = film.dataset.src
+    film.play().catch(() => film.classList.remove('playing'))
+  }
+  film.onplaying = () => film.classList.add('playing')
+  film.onerror = () => film.classList.remove('playing')
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    syncFilm()
+  }).observe(film)
+  if (slide) new MutationObserver(syncFilm).observe(slide, {attributes:true, attributeFilter:['class']})
+  motion.addEventListener('change', syncFilm)
+  document.addEventListener('visibilitychange', syncFilm)
+  window.addEventListener('pageshow', syncFilm)
+}
