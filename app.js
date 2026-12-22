@@ -144,7 +144,7 @@ if (rideFilm) {
 
 // Use layout positions so our own translations never change the scroll thresholds.
 const entries = [...document.querySelectorAll(`
-  #metodo > small, .intro > *, .steps article,
+  #metodo > small, .intro > *, .steps,
   .railhead > *, .glass, .scene:not(.cover) > div > *,
   .demo > img, .demo > div > *, .team > :not(.portraits),
   figure, #piani > *, .faq > *, footer > *
@@ -164,7 +164,8 @@ function measureEntries(){
     for (let node = item.el; node; node = node.offsetParent) top += node.offsetTop
     const column = item.el.offsetLeft / innerWidth
     const stagger = item.el.matches('article, figure, .glass') ? Math.min(column, .8) : 0
-    item.end = Math.min(endScroll, top - innerHeight + distance * (1 + stagger * .4))
+    const travel = item.el.closest("#metodo") ? Math.min(distance, innerHeight * .23) : distance
+    item.end = Math.min(endScroll, top - innerHeight + travel * (1 + stagger * .4))
     item.start = Math.min(item.end - 90, top - innerHeight + distance * stagger * .4)
     item.rise = item.footer ? 18 : Math.min(68, distance * .25)
     item.last = null

@@ -300,3 +300,64 @@ summary::marker,nav [aria-current]{color:var(--lime)}
 .workout-icon{width:42px;height:42px;padding:4px;color:var(--lime);flex:none}
 .metrics>div{margin-left:auto;margin-right:4px}
 @media(max-width:1150px){.metrics{gap:8px}.metrics>div{gap:2px}.metrics>div>div{width:4px}}
+
+/* Percorso in tre tappe */
+#metodo{padding-block:clamp(16px,3svh,40px);min-height:calc(100svh - var(--bar));display:flex;flex-direction:column;justify-content:space-evenly}
+#metodo .intro{padding:0;margin:0}
+#metodo .intro h2{font-size:min(5vw,9svh);margin-block:1.6svh 3svh}
+#metodo .steps{--gap:3vw;gap:var(--gap);margin:0}
+#metodo .steps article{position:relative;border:0;padding:24px 0 0;font-size:clamp(14px,1vw,17px);line-height:1.4}
+.steps article:before,.steps article:not(:last-child):after{position:absolute;content:""}
+.steps article:before{top:0;left:2px;width:10px;height:10px;border:3px solid #111;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--lime);z-index:1}
+.steps article:not(:last-child):after{top:7px;left:10px;width:calc(100% + var(--gap));height:2px;background:var(--lime)}
+#metodo .steps h3{margin-bottom:6px;font-size:clamp(20px,1.8vw,32px)}
+#metodo .workouts{--space:clamp(10px,2svh,26px);min-width:0}
+#metodo #rail{margin-top:10px;padding-bottom:6px}
+#metodo .glass{padding:clamp(14px,2svh,24px)}
+#metodo .glass h4{font-size:clamp(21px,1.7vw,34px);margin:8px 0}
+#metodo .glass p{font-size:clamp(14px,.9vw,16px);line-height:1.35;margin-top:8px}
+#metodo>.login{align-self:flex-start;margin:1.5svh 0 0}
+@media(max-width:850px){
+ #metodo{padding-block:12px;--gap:10px}
+ #metodo .ride-film{height:clamp(150px,23svh,245px);width:48%;left:auto;right:0;mask-image:linear-gradient(to right,transparent,#000 26%)}
+ #metodo .ride-film video{object-position:88% top}
+ #metodo .ride-film:after{background:linear-gradient(transparent 65%,#090c12)}
+ #metodo .intro{width:53%;min-height:clamp(120px,20svh,215px);justify-content:center}
+ #metodo .intro h2{font-size:min(8.3vw,4.7svh);margin:8px 0 14px .1em}
+ #metodo .steps{--gap:10px}
+ #metodo .steps article{padding:0 0 0 30px;font-size:14px;line-height:1.3}
+ .steps article:before{top:4px}
+ .steps article:not(:last-child):after{top:12px;left:9px;width:2px;height:calc(100% + var(--gap))}
+ #metodo .steps h3{font-size:18px;margin-bottom:3px;gap:8px}
+ #metodo .workouts{--space:9px}
+ #metodo #rail{margin-top:6px;padding:0;scrollbar-width:none}
+ #metodo .glass{padding:12px}
+ #metodo .glass h4{margin:4px 0;font-size:20px}
+ #metodo .workout-icon{width:32px;height:32px;padding:1px}
+ #metodo .glass p{margin-top:5px}
+ #metodo>.login{padding:9px 18px;margin-top:10px}
+ #metodo #start-ride{top:6px;left:auto;right:8px;height:32px;font-size:12px}
+}
+@media(max-width:850px) and (max-height:740px){
+ #metodo{padding-block:8px}
+ #metodo .intro{min-height:15svh}
+ #metodo .ride-film{height:20svh}
+ #metodo .steps{--gap:7px}
+ #metodo .workouts{--space:6px}
+ #metodo .glass{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-content:center;padding:10px}
+ #metodo .metrics{grid-row:1/3;align-self:center;font-size:0;gap:0}
+ #metodo .metrics>div{display:none}
+ #metodo .glass h4{margin:0 0 4px}
+ #metodo .glass p{grid-column:1/-1;font-size:13px}
+ #metodo .glass small{font-size:10px}
+ #metodo .steps article{font-size:13px}
+ #metodo #rail{grid-auto-columns:100%}
+}
+@media(max-width:850px) and (max-height:620px){
+ #metodo .intro h2{font-size:4svh;margin-block:4px 8px}
+ #metodo .steps article{font-size:0}
+ #metodo .steps h3{margin:0}
+ #metodo .railhead h3{font-size:17px}
+ #metodo .glass h4{font-size:17px}
+ #metodo .steps article a{display:none}
+}
