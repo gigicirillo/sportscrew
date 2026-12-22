@@ -432,3 +432,14 @@ summary::marker,nav [aria-current]{color:var(--lime)}
  .method-actions .login{font-size:13px;padding-inline:10px;max-width:51%;line-height:1.2;white-space:normal}
  .method-actions .login span{flex-shrink:0}
 }
+@media(min-width:851px) and (max-width:1180px){
+ header nav{gap:1.2vw;font-size:13px;white-space:nowrap}
+ header .logo img{width:16vw}
+}
+#lezioni .actions{flex-wrap:wrap}
+@media(max-width:550px){
+ #lezioni .actions{align-items:flex-start;flex-direction:column;gap:14px}
+ #lezioni .actions .video{margin:0}
+ #lezioni{padding-bottom:40px}
+}
+#lezioni{min-height:calc(100svh - var(--bar))}
