@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 672 672">
+  <defs>
+    <style>
+      .cls-1{fill:#d3ff24;fill-rule:evenodd}
+      .cls-2{fill:#ffffff;fill-rule:evenodd;opacity:0.99}
+    </style>
+  </defs>
+  <title>logo_sportcrew.pdf</title>
+  <rect width="672" height="672" rx="120" fill="#08090b"/>
+  <g transform="translate(-80.894 41)">
+    <g>
+      <path d="M416.894 265.695 C514.223 267.391 514.205 412.105 416.891 413.789 C319.568 412.091 319.58 267.377 416.894 265.695 Z" class="cls-1"/>
+      <path d="M175.754 339.74 C181.31 22.702 652.562 22.914 658.034 339.74 L721.214 339.74 C714.203 -60.359 119.479 -60.092 112.574 339.74 Z" class="cls-1"/>
+      <path d="M416.894 192.672 C610.197 196.045 610.166 483.466 416.888 486.808 C223.591 483.439 223.621 196.016 416.894 192.672 Z M416.894 129.495 C140.547 134.314 140.594 545.21 416.903 549.988 C693.233 545.17 693.193 134.275 416.894 129.495 Z" class="cls-2"/>
+    </g>
+  </g>
+</svg>
