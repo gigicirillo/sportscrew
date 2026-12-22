@@ -104,7 +104,7 @@ if (rail) {
 
 }
 
-const rideFilm = find('#metodo video')
+const rideFilm = find('#metodo video, .cover video')
 if (rideFilm) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const startButton = find('#start-ride')
@@ -122,8 +122,9 @@ if (rideFilm) {
       return
     }
     if (!rideFilm.src) {
-      rideFilm.src = matchMedia('(max-width: 600px)').matches
+      const file = matchMedia('(max-width: 600px)').matches
         ? 'pedalata-mobile.mp4' : 'pedalata.mp4'
+      rideFilm.src = new URL(file, rideFilm.poster).href
     }
     rideFilm.play().catch(updateControl)
   }
